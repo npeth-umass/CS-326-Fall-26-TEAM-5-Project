@@ -296,3 +296,7 @@ I put the ownership and role check in the service layer instead of in route midd
 
 I made the authorization so that passwords are never stored in plain text and encrypted and stored in the MongoDB database. I also added the login and signup pages and made sure that the login pages and signup pages linked to each other to make it more user friendly.
 \- Neville Pethani
+
+I added a public GET /health route  I put it in server.js before cookieParser and attachUser. The route also checks the MongoDB connection and returns a 503 when the database is down. The alternative was always returning { "status": "ok" }, which is simpler, but then the app would look healthy to a monitor even when it couldn't reach its data. I also updated the system diagram to show the new auth and authorization pieces: the signed session cookie, attachUser, requireLogin, the ownership checks in the services, and the users collection.
+
+\- Sprint 4, Jayden Zoll

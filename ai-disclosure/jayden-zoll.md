@@ -14,3 +14,6 @@ AI helped me edit the __tests__ and make sure they worked. It also helped me mak
 When the politician tests failed, AI found the cause: politicianService.js had its own  create  and  removeByName helpers that called functions that didn't exist. AI wrote the fix, which moved those functions into  politicianRepository.js. I applied it and confirmed all 67 tests pass.
 Had to have AI help me with a merge conflict and resolve it
 
+## Sprint 4
+
+Used ai for general questions like which files I needed to add to the system diagram
