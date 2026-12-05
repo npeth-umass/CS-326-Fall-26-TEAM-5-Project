@@ -2,7 +2,28 @@
 
 ## Congressional Stock Watch
 
-## Team Roster
+## Getting Set Up
+
+```bash
+git clone https://github.com/npeth-umass/CS-326-Fall-26-TEAM-5-Project
+cd "CS-326-Fall-26-TEAM-5-Project"
+npm install express
+npm install mongoose
+npm install bcrypt
+npm install cookie-parser
+npm install -D tailwindcss @tailwindcss/cli
+npm run build:css ##RUN THIS WHEN YOU EDIT THE CSS/ADD TAILWIND CLASSES TO HTML OR EJS FILES!!
+npm install --save-dev jest
+cp .env.example .env
+dc-up mongo
+npm start
+```
+Then in another terminal window run:
+
+```bash
+npm run seed
+```
+This will start a local server at port 3000. So just go to http://localhost:3000 and you should see the server running
 
 ## Team Roster
 
@@ -25,28 +46,7 @@
 
 Our project tracks U.S. Congress members' individual stock trades alongside their voting records on related bills. We will surface potential conflicts of interest where a lawmaker voted on legislation affecting an industry, a certain sector, or a company in which they personally held stock in. This goes beyond the classroom because congressional stock trading has increasing public scrutiny, and existing disclosure data such as STOCK Act filings, roll-call votes, etc. are public but scattered and hard for ordinary citizens to cross reference, which could influence their voting. The application benefits voters and watchdog groups who want an easy way to ask "did a person vote on something they had a financial stake in?" without manually referencing or doing their own research. While we are unsure now, we expect the "corruption" methodology we use to grade to get more defined as we dig into the data and as our project develops.
 
-## Getting Set Up
-
-```bash
-git clone https://github.com/npeth-umass/CS-326-Fall-26-TEAM-5-Project
-cd "CS-326-Fall-26-TEAM-5-Project"
-npm install express
-npm install mongoose
-npm install bcrypt
-npm install cookie-parser
-npm install -D tailwindcss @tailwindcss/cli
-npm run build:css ##RUN THIS WHEN YOU EDIT THE CSS/ADD TAILWIND CLASSES TO HTML OR EJS FILES!!
-npm install --save-dev jest
-cp .env.example .env
-dc-up mongo
-npm start
-```
-
-Then in another terminal window run:
-
-```bash
-npm run seed
-```
+## Testing
 
 If you want to run the Jest Tests run:
 
@@ -62,8 +62,6 @@ If you want to change a user's role then you use:
 npm run seed:admin -- you@example.com          # promote to admin
 npm run seed:admin -- you@example.com member   # demote
 ```
-
-This will start a local server at port 3000. So just go to http://localhost:3000 and you should see the server running
 
 # How to Use
 
