@@ -14,7 +14,7 @@ const trades = JSON.parse(await fs.readFile(file, "utf8")).map((t) => ({
   stock: t.stock,
   shares: Number(t.shares),
   pricePerShare: Number(t.pricePerShare),
-  totalSpent: Number(t.totalSpent),
+  totalSpent: Math.round(Number(t.shares) * Number(t.pricePerShare) * 100) / 100,
 }));
 
 await connectDB();

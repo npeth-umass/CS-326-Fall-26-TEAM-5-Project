@@ -9,6 +9,10 @@ export const signup = async ({ email, password }) => {
     return Err({ status: 400, message: 'email and password are required' });
   }
 
+  if (password.length < 8) {
+    return Err({ status: 400, message: 'password must be at least 8 characters' });
+  }
+
   const existing = await usersRepository.findByEmail(trimmedEmail);
   if (existing) return Err({ status: 409, message: 'that email is already registered' });
 

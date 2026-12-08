@@ -50,7 +50,7 @@ export const login = async (req, res) => {
   const result = await authService.login(req.body);
   if (!result.ok) {
     if (fromForm(req)) {
-      res.status(result.error.status).render('login', { title: 'Log in', error: result.error.message, email: req.body.email || '' });
+      res.status(result.error.status).render('login', { title: 'Log in', error: result.error.message, email: req.body.email || '', user: null });
       return;
     }
     res.status(result.error.status).json({ error: result.error.message });
