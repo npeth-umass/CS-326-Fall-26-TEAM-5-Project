@@ -19,3 +19,7 @@ Had to have AI help me with a merge conflict and resolve it
 Used AI for general questions, like which files I needed to add to the system diagram.
 In the fixes round, I used AI to go through my Sprint 4 feedback and check my /health route in server.js. It pointed out that a 503 only shows up if MongoDB goes down after startup, since connectDB runs before app.listen.
 
+## Sprint 4
+
+Used AI to help me organize the README.md and find correct locations to bold and add italics. Overall formatting in general
+
