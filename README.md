@@ -32,16 +32,19 @@
 ```bash
 git clone https://github.com/npeth-umass/CS-326-Fall-26-TEAM-5-Project
 cd "CS-326-Fall-26-TEAM-5-Project"
-npm install express
-npm install mongoose
-npm install bcrypt
-npm install cookie-parser
-npm install -D tailwindcss @tailwindcss/cli
+npm install
 npm run build:css ##RUN THIS WHEN YOU EDIT THE CSS/ADD TAILWIND CLASSES TO HTML OR EJS FILES!!
-npm install --save-dev jest
-cp .env.example .env
 dc-up mongo
 npm start
+```
+
+`npm install` installs everything in `package.json` (express, mongoose, bcrypt, cookie-parser, tailwind, jest), so you don't need to install them one by one.
+
+`dc-up mongo` only works in the course dev container. If you're running on your own laptop, start MongoDB yourself and pass the address in front of the commands, since `npm start` doesn't read the `.env` file:
+
+```bash
+MONGODB_URI=mongodb://127.0.0.1:27017/devdb npm run seed
+MONGODB_URI=mongodb://127.0.0.1:27017/devdb npm start
 ```
 
 Then in another terminal window run:
@@ -91,7 +94,7 @@ If you want to run the Jest Tests run:
 npm test
 ```
 
-This will start you out with the basic pre-made dataset for testing.
+The tests use mocks, so they don't need MongoDB running. To load the starting politicians and trades into the database, run `npm run seed`.
 
 If you want to change a user's role then you use:
 
@@ -188,6 +191,8 @@ __tests__/politicianService.test.js -> services/politicianService.js
     mocks: repositories/politicianRepository.js, dtos/politicianDto.js
 __tests__/tradeService.test.js -> services/tradeService.js
     mocks: repositories/tradeRepository.js
+__tests__/authService.test.js -> services/authService.js
+    mocks: repositories/usersRepository.js, bcrypt
 (mocks use jest.unstable_mockModule, so no real MongoDB is touched)
 
 Response path:
@@ -287,7 +292,7 @@ When you do the form, the form goes through HTMX instead of a seperate `forms.js
 
 ### Tests
 
-test files are stored at `__test__` and to run them, you just run `npm test`
+test files are stored at `__tests__` and to run them, you just run `npm test`
 
 ### Tailwind
 
