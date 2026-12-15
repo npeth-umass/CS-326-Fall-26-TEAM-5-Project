@@ -15,3 +15,7 @@ General questions about tailwind syntax equivalent to googling documentation/sta
 ## Sprint 4
 
 Used ai for general questions as well as light debugging. Additionally, asked for suggestions on how to write out my section in readme
+
+## Sprint 5
+
+Used AI to assist in creating the final poster.
